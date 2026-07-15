@@ -855,6 +855,10 @@ async def web_extract_tool(
         if not safe_urls:
             results = []
         else:
+            # Load web plugins before resolving the backend so plugin-only
+            # providers are discoverable during the availability check in
+            # _get_extract_backend(). Mirrors the ordering in web_search_tool().
+            _ensure_web_plugins_loaded()
             backend = _get_extract_backend()
 
             # All seven providers (brave-free, ddgs, searxng, exa, parallel,
