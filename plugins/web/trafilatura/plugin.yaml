@@ -1,0 +1,7 @@
+name: web-trafilatura
+version: 1.0.0
+description: "Local HTML→Markdown content extraction via the trafilatura Python library — no API key required, works offline. Pairs with any search-only provider (ddgs, searxng, brave-free)."
+author: NousResearch (user-contributed)
+kind: backend
+provides_web_providers:
+  - trafilatura
